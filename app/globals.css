@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.gelap, .gelap *));
+:root {
+  --dasar: #f1f4ec; --dasar2: #f7f1e4; --kartu: #fffefa; --kaca: rgb(255 255 252 / .66); --garis: #dfe6d9; --garis2: #bccab9; --lembut: #e8eee2; --krem: #f6ecd8;
+  --tinta: #1e2e25; --pudar: #5a6b60; --utama: #2f6b4c; --utama2: #255a3e; --diatas: #fbfdf7; --mint: #cfe6d5; --emas: #8a6420; --emas2: #c79a4b; --emaslembut: #f6ead0;
+  --baik: #2b7a4f; --awas: #96610a; --buruk: #b1463a; --buruklembut: #f8e3dd; --pita: #e3a73d;
+  --g1: #3f8a63; --g2: #d08f6a; --g3: #c79a4b; --g4: #6fa3a0; --g5: #9bb56a; --g6: #b98aa0; --g7: #8c9a8f;
+  --bayang: 0 1px 2px rgb(38 64 48 / .05), 0 10px 30px -12px rgb(38 64 48 / .18); --timbul: 6px 6px 14px rgb(120 145 125 / .22), -6px -6px 14px rgb(255 255 255 / .85); --kilau: inset 0 1px 0 rgb(255 255 255 / .8);
+  --langit: radial-gradient(90rem 40rem at 85% -12rem, #d5e8d3 0, transparent 60%), radial-gradient(60rem 34rem at -8% 18%, #f7ecd4 0, transparent 62%); color-scheme: light;
+}
+.gelap {
+  --dasar: #0f1814; --dasar2: #141d18; --kartu: #18241e; --kaca: rgb(30 46 38 / .62); --garis: #26362d; --garis2: #41564a; --lembut: #213029; --krem: #2a2a1d;
+  --tinta: #eaf2ea; --pudar: #a3b5a9; --utama: #8fd0aa; --utama2: #a7dcbd; --diatas: #0e2117; --mint: #28463a; --emas: #e2bd77; --emas2: #c9a05a; --emaslembut: #332b18;
+  --baik: #86d3a6; --awas: #ecc077; --buruk: #f0a294; --buruklembut: #3a2420; --pita: #dba84b;
+  --g1: #7cc79c; --g2: #e0a583; --g3: #dcb468; --g4: #86bdb9; --g5: #b3cc82; --g6: #cfa3b6; --g7: #9fada3;
+  --bayang: 0 1px 2px rgb(0 0 0 / .3), 0 14px 34px -14px rgb(0 0 0 / .6); --timbul: 6px 6px 14px rgb(0 0 0 / .38), -5px -5px 12px rgb(255 255 255 / .035); --kilau: inset 0 1px 0 rgb(255 255 255 / .06);
+  --langit: radial-gradient(90rem 40rem at 85% -12rem, #1d3a2c 0, transparent 60%), radial-gradient(60rem 34rem at -8% 18%, #262518 0, transparent 62%); color-scheme: dark;
+}
+@theme inline {
+  --color-dasar: var(--dasar); --color-kartu: var(--kartu); --color-garis: var(--garis); --color-garis2: var(--garis2); --color-tinta: var(--tinta); --color-pudar: var(--pudar); --color-lembut: var(--lembut); --color-krem: var(--krem);
+  --color-utama: var(--utama); --color-utama2: var(--utama2); --color-diatas: var(--diatas); --color-mint: var(--mint); --color-emas: var(--emas); --color-emas2: var(--emas2); --color-emaslembut: var(--emaslembut);
+  --color-baik: var(--baik); --color-awas: var(--awas); --color-buruk: var(--buruk); --color-buruklembut: var(--buruklembut); --color-pita: var(--pita);
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+}
+@layer base {
+  html { scroll-padding-bottom: 8rem; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; background: var(--dasar); }
+  body { @apply text-tinta font-sans antialiased; min-height: 100dvh; font-variant-numeric: tabular-nums; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--langit), linear-gradient(var(--dasar), var(--dasar2)); }
+  h1 { font-weight: 800; letter-spacing: -.028em; text-wrap: balance; } h2, h3 { font-weight: 700; letter-spacing: -.012em; text-wrap: balance; }
+  button, a, input, select, textarea { touch-action: manipulation; }
+  button:not(:disabled), select, summary, label:has(input[type="file"]) { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--emas2); outline-offset: 2px; }
+  dialog { margin: auto; } dialog::backdrop { background: rgb(18 34 26 / .42); backdrop-filter: blur(3px); }
+  ::selection { background: var(--mint); color: var(--tinta); }
+}
+@utility isian { @apply w-full min-h-12 rounded-xl border border-garis2 bg-kartu px-3.5 text-base text-tinta; &::placeholder { color: var(--pudar); opacity: .85; } }
+@utility panel { @apply rounded-2xl border border-garis bg-kartu; box-shadow: var(--bayang); }
+@utility kaca { border: 1px solid color-mix(in srgb, var(--kartu) 70%, transparent); background: var(--kaca); backdrop-filter: blur(18px) saturate(1.25); box-shadow: var(--bayang), var(--kilau); }
+@utility timbul { box-shadow: var(--timbul); }
+dialog[open] { animation: buka .2s cubic-bezier(.2,.8,.3,1); }
+@keyframes buka { from { opacity: 0; transform: translateY(18px); } }
+.halaman { animation: masuk .22s ease-out; } @keyframes masuk { from { opacity: 0; } }
+.apung { animation: apung 7s ease-in-out infinite; } @keyframes apung { 50% { transform: translateY(-7px); } }
+.isi-pita { transition: width .5s cubic-bezier(.2,.8,.3,1); }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+@media print { *, ::before, ::after { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .tanpa-cetak { display: none !important; } body::before { display: none; } .panel, .kaca { box-shadow: none; border-color: #ccc; break-inside: avoid; background: #fff; } main, div:has(> main) { margin: 0 !important; padding: 0 !important; max-width: none !important; } }
